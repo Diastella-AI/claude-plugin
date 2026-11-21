@@ -1,0 +1,8 @@
+{
+  "name": "diastella",
+  "version": "0.1.0",
+  "description": "Checks a change against the fixes of past bug reports before it is committed, and lets the agent ask what has broken in a file before.",
+  "author": { "name": "Diastella", "email": "hello@diastella.com", "url": "https://diastella.com" },
+  "homepage": "https://diastella.com/agents",
+  "license": "Apache-2.0"
+}

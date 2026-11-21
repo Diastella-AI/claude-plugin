@@ -1,0 +1,17 @@
+{
+  "name": "diastella",
+  "owner": {
+    "name": "Diastella",
+    "email": "hello@diastella.com"
+  },
+  "metadata": {
+    "description": "Diastella for coding agents: the failure memory of a software project, and a check of every change against its past fixes."
+  },
+  "plugins": [
+    {
+      "name": "diastella",
+      "source": "./plugins/diastella",
+      "description": "Checks a change against the fixes of past bug reports before it is committed, and lets the agent ask what has broken in a file before."
+    }
+  ]
+}

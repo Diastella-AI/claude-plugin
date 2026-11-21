@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "diastella": {
+      "type": "http",
+      "url": "https://api.diastella.com/mcp",
+      "headers": { "Authorization": "Bearer ${DIASTELLA_KEY:-}" }
+    }
+  }
+}
