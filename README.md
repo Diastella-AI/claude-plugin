@@ -39,7 +39,7 @@ The agent restored the file and declined to make the change. The whole session i
 
 ## When it stops a commit, and when it does not
 
-- It stops a commit only when the change removes everything a past fix added to a file, or four lines or more making at least a quarter of it, or when it deletes a test a past fix added.
+- It stops a commit only when the change removes three lines or more of a past fix, making at least a quarter of what still stands of it in the file, or all that still stands of it, or when it deletes a test a past fix added.
 - A small overlap with an old fix is common when a file is reworked. It is not raised.
 - It stops the same change once. Commit again and it goes through: you, or the agent, decide.
 - If Diastella cannot be reached, or anything else goes wrong, the commit goes through.
@@ -53,8 +53,8 @@ The agent restored the file and declined to make the change. The whole session i
 
 ## Limits
 
-- Only fixes of reports labelled as bugs are known. A file renamed since a fix is not followed.
-- The bar for stopping a commit was set on one file of one project. It will be wrong somewhere; tell us where: hello@diastella.com.
+- A change counts as a fix when it closed a bug report, closed another reported issue, or says so in its title. That rule can be wrong, and each answer says why a change was counted. A file renamed since a fix is not followed, and a fix committed without a pull request is not seen.
+- The bar for stopping a commit was measured on 58 merged pull requests of three projects (none was raised) and on eight changes known to break a fix's tests (seven were caught). It will still be wrong somewhere; tell us where: hello@diastella.com.
 - Whether an agent with this check breaks less has not been measured. One recorded session is an illustration.
 - No AI writes the answer. It is a comparison of lines.
 

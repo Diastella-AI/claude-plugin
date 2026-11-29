@@ -85,8 +85,12 @@ def check(repo, diff):
 def said(answer):
     lines = ["Diastella stopped this commit once, before it was made. " + answer.get("verdict", "")]
     for u in answer.get("undoes_past_fixes") or []:
-        lines.append(f"\n{u['fix']['change']} ({u['fix'].get('url') or ''}) closed {u['closed_report']['report']}: \"{u['closed_report']['title_quoted']}\". "
-                     f"This change removes {u['lines_of_the_fix_removed']} of the {u['lines_the_fix_added_to_this_file']} lines that fix added to {u['file']}, such as:")
+        report, stands = u.get("closed_report") or {}, u.get("lines_of_the_fix_still_standing")
+        what = (f"closed {report['report']}: \"{report.get('title_quoted', '')}\"" if report.get("report") and report["report"] != "no linked report"
+                else f"\"{u['fix'].get('title_quoted', '')}\" ({u['fix'].get('counted_as_a_fix_because', 'counted as a fix')})")
+        share = (f"{u['lines_of_the_fix_removed']} of the {stands} lines of that fix that still stand in {u['file']}" if stands is not None
+                 else f"{u['lines_of_the_fix_removed']} of the {u['lines_the_fix_added_to_this_file']} lines that fix added to {u['file']}")
+        lines.append(f"\n{u['fix']['change']} ({u['fix'].get('url') or ''}) {what}. This change removes {share}, such as:")
         lines += [f"  - {l}" for l in u["removed_lines"][:3]]
         if u["tests_the_fix_added"]:
             lines.append("Tests that fix added: " + ", ".join(u["tests_the_fix_added"][:6]))
